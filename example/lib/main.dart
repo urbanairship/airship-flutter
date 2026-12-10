@@ -2,7 +2,7 @@ import 'package:airship_example/screens/message_center.dart';
 import 'package:airship_example/screens/message_view.dart';
 import 'package:airship_example/screens/preference_center.dart';
 import 'package:airship_example/screens/settings.dart';
-import 'package:flutter/material.dart' hide Notification;
+import 'package:material_ui/material_ui.dart' hide Notification;
 import 'package:airship_example/styles.dart';
 
 import 'package:flutter/services.dart' show DeviceOrientation, SystemChrome;

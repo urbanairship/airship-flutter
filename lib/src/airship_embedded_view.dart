@@ -4,7 +4,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter/material.dart';
 import 'package:airship_flutter/airship_flutter.dart';
 
 /// Controls which pending embedded content instance is displayed when more
