@@ -5,7 +5,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/urbanairship/airship-mobile-framework-proxy.git",
       "state" : {
-        "revision" : "3de02b395a874c65f74ee52f1f8f487351f25203",
+        "revision" : "80f354fd29e8dd6e13e2fc8d2665a6f066e83393",
         "version" : "16.2.0"
       }
     },
