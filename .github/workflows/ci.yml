@@ -3,8 +3,10 @@ name: CI
 on: [pull_request]
 
 env:
-  FLUTTER_VERSION: 3.47.5
-  JAVA_VERSION: "17.x"
+  FLUTTER_VERSION: 3.50.2
+  # Keep equal to the `flutter:` floor in pubspec.yaml.
+  FLUTTER_MIN_VERSION: 3.44.0
+  JAVA_VERSION: "21.x"
   JAVA_DISTRIBUTION: 'zulu'
   ANDROID_SDK_ROOT: ${{ github.workspace }}/android-sdk
 
@@ -26,6 +28,20 @@ jobs:
         run: bash ./scripts/docs.sh -g
       - name: Analyze
         run: bash ./scripts/run_ci_tasks.sh -z
+
+  ci-flutter-floor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@44ac965b96f18d999802d4b807e3256d5a3f9fa1
+        with:
+          flutter-version: ${{ env.FLUTTER_MIN_VERSION }}
+      - name: Analyze and test on the minimum supported Flutter
+        run: |
+          flutter pub get
+          (cd example && flutter pub get)
+          flutter analyze
+          flutter test
 
   ci-android:
     runs-on: xcode-27-xlarge
