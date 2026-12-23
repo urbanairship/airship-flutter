@@ -69,8 +69,10 @@ internal fun MethodCall.booleanArg(): Boolean {
 }
 
 internal fun MethodCall.longArg(): Long {
-    val args: Int = arguments as Int
-    return args.toLong()
+    return when (val args = arguments) {
+        is Long -> args
+        else -> (args as Int).toLong()
+    }
 }
 
 @Suppress("UNCHECKED_CAST")
