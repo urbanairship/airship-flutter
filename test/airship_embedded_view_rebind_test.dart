@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:airship_flutter/airship_flutter.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Flutter reuses the state when an [AirshipEmbeddedView] is rebuilt in the
@@ -136,8 +136,9 @@ void main() {
       viewCalls.where((call) => call.method == 'dispose').length;
 
   Widget host(String embeddedId, {AirshipEmbeddedViewSelection? selection}) =>
-      MaterialApp(
-        home: Center(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
           child: SizedBox(
             width: 300,
             height: 200,
@@ -153,8 +154,9 @@ void main() {
   // the native side reports.
   Widget scrollingHost(String embeddedId,
           {AirshipEmbeddedViewSelection? selection}) =>
-      MaterialApp(
-        home: SingleChildScrollView(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: SingleChildScrollView(
           child: AirshipEmbeddedView(
             embeddedId: embeddedId,
             selection: selection,

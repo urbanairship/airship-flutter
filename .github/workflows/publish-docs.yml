@@ -14,7 +14,7 @@ on:
         type: string
 
 env:
-  FLUTTER_VERSION: 3.47.5
+  FLUTTER_VERSION: 3.50.2
 
 jobs:
   release-docs:

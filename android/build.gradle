@@ -36,9 +36,6 @@ def isHmsEnabled() {
 }
 
 apply plugin: 'com.android.library'
-if (project.extensions.findByName('kotlin') == null) {
-    apply plugin: 'kotlin-android'
-}
 
 android {
     compileSdk 36
@@ -51,7 +48,7 @@ android {
         minSdkVersion 26
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
-    lintOptions {
+    lint {
         disable 'InvalidPackage'
     }
 
@@ -64,11 +61,13 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-
     namespace = 'com.airship.airship'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
 }
 
 dependencies {
